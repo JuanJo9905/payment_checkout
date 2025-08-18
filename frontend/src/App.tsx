@@ -1,24 +1,38 @@
-import { useState } from 'react'
-import './App.css'
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { PersistGate } from 'redux-persist/integration/react';
+import { store, persistor } from './store';
+import Layout from './components/layout/Layout';
+import ProductPage from './pages/ProductPage/ProductPage';
+import StatusPage from './pages/StatusPage/StatusPage';
+import Loader from './components/common/Loader';
+import { ROUTES } from './constants';
+import './index.css';
 
-function App() {
-  const [count, setCount] = useState(0)
-
+const App: React.FC = () => {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <h1 className="text-3xl font-bold text-center py-8">
-        Payment Checkout App
-      </h1>
-      <div className="text-center">
-        <button 
-          className="bg-blue-500 text-white px-4 py-2 rounded"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          count is {count}
-        </button>
-      </div>
-    </div>
-  )
-}
+    <Provider store={store}>
+      <PersistGate 
+        loading={
+          <div className="flex items-center justify-center min-h-screen">
+            <Loader size="lg" text="Loading application..." />
+          </div>
+        } 
+        persistor={persistor}
+      >
+        <Router>
+          <Routes>
+            <Route path="/" element={<Layout />}>
+              <Route index element={<ProductPage />} />
+              <Route path={ROUTES.STATUS} element={<StatusPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </Router>
+      </PersistGate>
+    </Provider>
+  );
+};
 
-export default App
+export default App;
