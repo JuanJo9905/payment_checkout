@@ -2,7 +2,7 @@
 
 Una aplicación de checkout completa desarrollada con React, TypeScript y Redux Toolkit que implementa un flujo de pago con integración de tarjetas de crédito.
 
-## 🚀 Características
+## Características
 
 - **Flujo completo de checkout**: Productos → Pago → Resumen → Estado final
 - **Mobile-first design**: Optimizado para dispositivos móviles (mínimo iPhone SE 2020)
@@ -12,7 +12,7 @@ Una aplicación de checkout completa desarrollada con React, TypeScript y Redux 
 - **Tests unitarios**: Cobertura >80% con Vitest y Testing Library
 - **TypeScript**: Tipado fuerte en toda la aplicación
 
-## 🛠️ Stack Tecnológico
+## Stack Tecnológico
 
 ### Frontend
 - **React 18.2.0** con TypeScript 5.3.0
@@ -28,7 +28,7 @@ Una aplicación de checkout completa desarrollada con React, TypeScript y Redux 
 - **MSW** para mocking de APIs
 - **Coverage >80%** obligatorio
 
-## 📦 Instalación
+## Instalación
 
 ### Prerrequisitos
 - Node.js >= 18
@@ -72,7 +72,7 @@ yarn dev
 
 La aplicación estará disponible en `http://localhost:3000`
 
-## 🧪 Testing
+## Testing
 
 ### Ejecutar tests
 ```bash
@@ -92,12 +92,12 @@ npm run test:ui
 - **Lines**: >80%
 - **Statements**: >80%
 
-## 🏗️ Arquitectura
+## Arquitectura
 
 ### Estructura de carpetas
 ```
 src/
-├── components/          # Componentes reutilizables
+├── components/         # Componentes reutilizables
 │   ├── common/         # Button, Input, Modal, etc.
 │   ├── layout/         # Header, Footer, Layout
 │   ├── product/        # ProductCard, ProductList
@@ -125,7 +125,7 @@ src/
 4. **paymentSlice**: Datos de pago (NO persistido)
 5. **uiSlice**: Estado de la interfaz y modales
 
-## 🎯 Flujo de Usuario
+## Flujo de Usuario
 
 ### 1. Página de Productos
 - Grid responsivo de productos
@@ -151,14 +151,14 @@ src/
 - Actualización de stock
 - Opciones para continuar
 
-## 🔒 Seguridad
+## Seguridad
 
 - **Datos sensibles**: Las tarjetas NO se persisten en localStorage
 - **Validación**: Validación client-side y server-side
 - **HTTPS**: Comunicación segura con APIs
 - **Sanitización**: Inputs sanitizados y validados
 
-## 📱 Responsive Design
+## Responsive Design
 
 ### Breakpoints
 - **Mobile**: 320px - 640px (iPhone SE como mínimo)
@@ -171,7 +171,7 @@ src/
 - Backdrop components para resumen
 - Navegación optimizada
 
-## 🚀 Build y Deploy
+## Build y Deploy
 
 ### Build de producción
 ```bash
@@ -189,7 +189,7 @@ yarn preview
 
 Los archivos se generan en `/dist` listos para deploy.
 
-## 🐛 Debugging
+## Debugging
 
 ### Development Tools
 - **Redux DevTools**: Para inspeccionar el estado
@@ -201,7 +201,7 @@ Los archivos se generan en `/dist` listos para deploy.
 2. **Tests fallan**: Ejecutar `npm run test:coverage` para ver detalles
 3. **Build falla**: Verificar TypeScript errors con `npm run build`
 
-## 📊 Performance
+## Performance
 
 ### Optimizaciones implementadas
 - **Code splitting**: Chunks separados por vendor/router/redux
@@ -209,20 +209,9 @@ Los archivos se generan en `/dist` listos para deploy.
 - **Memoization**: Componentes optimizados con React.memo
 - **Bundle size**: Análisis y optimización del bundle
 
-## 🤝 Contribución
 
-### Reglas de desarrollo
+## Reglas de desarrollo
 1. **TypeScript strict**: Sin any, tipos completos
-2. **Tests obligatorios**: Cobertura >80%
+2. **Tests obligatorios**: Cobertura mayor al 80%
 3. **ESLint**: Sin warnings en el build
-4. **Commits semánticos**: Usar conventional commits
-
-### Comandos útiles
-```bash
-# Linting
-npm run lint
-
-# Type checking
-npx tsc --noEmit
-
-# Build analysis
+4. **Commits semánticos**: Uso conventional commits

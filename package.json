@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "lucide-react": "^0.540.0",
+    "tree": "^0.1.3"
+  }
+}
