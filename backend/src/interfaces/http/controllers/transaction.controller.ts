@@ -18,6 +18,8 @@ import {
   ApiParam,
   ApiHeader,
 } from '@nestjs/swagger';
+import { ProcessPaymentUseCase } from '../../../application/use-cases/process-payment.use-case';
+import { ProcessPaymentDto } from '../dtos/process-payment.dto';
 import { ApiKeyGuard } from '../../../shared/guards/api-key.guard';
 import { RequireApiKey } from '../../../shared/decorators/api-key.decorator';
 import {
@@ -42,6 +44,7 @@ export class TransactionController {
     private readonly createTransactionUseCase: CreateTransactionUseCase,
     private readonly getTransactionUseCase: GetTransactionUseCase,
     private readonly getCustomerTransactionsUseCase: GetCustomerTransactionsUseCase,
+    private readonly processPaymentUseCase: ProcessPaymentUseCase,
   ) {}
 
   @Post()
@@ -172,5 +175,139 @@ export class TransactionController {
       createdAt: transaction.createdAt,
       updatedAt: transaction.updatedAt,
     }));
+  }
+
+  @Post(':id/process-payment')
+  @RequireApiKey()
+  @UseGuards(ApiKeyGuard)
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Process payment for a transaction',
+    description: 'Processes payment for an existing PENDING transaction using Wompi payment gateway. This endpoint tokenizes the credit card, creates the payment with Wompi, and updates the transaction status based on the payment result.'
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Transaction ID to process payment for',
+    example: 'txn-123e4567-e89b-12d3-a456-426614174000'
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Payment processed successfully'
+  })
+  @ApiResponse({
+    status: 400,
+    description: 'Invalid payment data or transaction cannot be processed'
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Transaction not found'
+  })
+  async processPayment(
+    @Param('id') transactionId: string,
+    @Body() processPaymentDto: ProcessPaymentDto,
+  ) {
+    try {
+      this.logger.log(`Processing payment for transaction: ${transactionId}`);
+
+      const result = await this.processPaymentUseCase.execute({
+        transactionId,
+        paymentData: processPaymentDto
+      });
+
+      if (result.isFailure) {
+        const error = result.error;
+        this.logger.error(`Payment processing failed: ${error}`);
+
+        if (error.includes('not found')) {
+          throw new NotFoundException(`Transaction not found: ${transactionId}`);
+        }
+        
+        throw new BadRequestException(`Payment processing failed: ${error}`);
+      }
+
+      const paymentResult = result.value;
+      const transaction = paymentResult.transaction;
+
+      this.logger.log(`Payment processed successfully: ${transactionId} -> ${paymentResult.status.value}`);
+
+      return {
+        success: true,
+        message: 'Payment processed successfully',
+        data: {
+          transactionId: transaction.id,
+          wompiTransactionId: paymentResult.wompiTransactionId,
+          status: paymentResult.status.value,
+          statusMessage: paymentResult.statusMessage,
+          amount: {
+            amount: transaction.amount.amount,
+            currency: transaction.amount.currency
+          },
+          customer: {
+            id: transaction.customerId,
+            email: processPaymentDto.customer_email
+          },
+          createdAt: transaction.createdAt,
+          processedAt: new Date().toISOString()
+        }
+      };
+
+    } catch (error) {
+      this.logger.error(`Payment processing error: ${error.message}`, error.stack);
+      
+      if (error instanceof NotFoundException || error instanceof BadRequestException) {
+        throw error;
+      }
+
+      throw new BadRequestException(`Payment processing failed: ${error.message}`);
+    }
+  }
+
+  @Get(':id/payment-status')
+  @RequireApiKey()
+  @UseGuards(ApiKeyGuard)
+  @ApiOperation({
+    summary: 'Check payment status',
+    description: 'Gets the current payment status of a transaction'
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Transaction ID to check payment status for'
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Payment status retrieved successfully'
+  })
+  async checkPaymentStatus(@Param('id') transactionId: string) {
+    try {
+      this.logger.debug(`Checking payment status for transaction: ${transactionId}`);
+
+      const transactionResult = await this.getTransactionUseCase.execute({ id: transactionId });
+      
+      if (transactionResult.isFailure) {
+        throw new NotFoundException(`Transaction not found: ${transactionId}`);
+      }
+
+      const transaction = transactionResult.value;
+      
+      return {
+        success: true,
+        message: 'Payment status retrieved',
+        data: {
+          transactionId: transaction.id,
+          status: transaction.status,
+          wompiTransactionId: transaction.wompiTransactionId,
+          lastUpdated: transaction.updatedAt
+        }
+      };
+
+    } catch (error) {
+      this.logger.error(`Payment status check error: ${error.message}`);
+      
+      if (error instanceof NotFoundException) {
+        throw error;
+      }
+
+      throw new BadRequestException(`Failed to check payment status: ${error.message}`);
+    }
   }
 }

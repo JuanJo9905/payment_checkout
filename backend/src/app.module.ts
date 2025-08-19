@@ -1,6 +1,7 @@
 // src/app.module.ts - COMPLETO CON TODOS LOS PROVIDERS
 import { Module, MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { HttpModule } from '@nestjs/axios';
 
 // Infrastructure
 import { DatabaseModule } from './infrastructure/database/database.module';
@@ -9,6 +10,7 @@ import { DatabaseModule } from './infrastructure/database/database.module';
 import { ProductController } from './interfaces/http/controllers/product.controller';
 import { CustomerController } from './interfaces/http/controllers/customer.controller';
 import { TransactionController } from './interfaces/http/controllers/transaction.controller';
+import { WebhookController } from './interfaces/http/controllers/webhook.controller';
 
 // Use Cases EXISTENTES
 import { GetProductsUseCase } from './application/use-cases/get-products.use-case';
@@ -20,6 +22,13 @@ import { GetCustomerUseCase } from './application/use-cases/get-customer.use-cas
 import { GetTransactionUseCase } from './application/use-cases/get-transaction.use-case';
 import { GetCustomerTransactionsUseCase } from './application/use-cases/get-customer-transactions.use-case';
 import { UpdateCustomerAddressUseCase } from './application/use-cases/update-customer-address.use-case';
+// Use Cases WOMPI
+import { ProcessPaymentUseCase } from './application/use-cases/process-payment.use-case';
+import { HandleWompiWebhookUseCase } from './application/use-cases/handle-wompi-webhook.use-case';
+import { CreateDeliveryUseCase } from './application/use-cases/create-delivery.use-case';
+import { UpdateProductStockUseCase } from './application/use-cases/update-product-stock.use-case';
+// Wompi Adapter
+import { WompiAdapter } from './infrastructure/adapters/wompi.adapter';
 
 // Repository Interfaces
 import { ProductRepository } from './domain/repositories/product.repository';
@@ -42,11 +51,16 @@ import { LoggerMiddleware } from './shared/middleware/logger.middleware';
       envFilePath: '.env',
     }),
     DatabaseModule,
+    HttpModule.register({
+      timeout: 30000,
+      maxRedirects: 5,
+    }),
   ],
   controllers: [
     ProductController,
     CustomerController,
     TransactionController,
+    WebhookController,
   ],
   providers: [
     // Use Cases EXISTENTES
@@ -58,7 +72,14 @@ import { LoggerMiddleware } from './shared/middleware/logger.middleware';
     // Use Cases NUEVOS
     GetTransactionUseCase,
     GetCustomerTransactionsUseCase,
-    UpdateCustomerAddressUseCase, - Este faltaba
+    UpdateCustomerAddressUseCase,
+    // Use Cases WOMPI
+    ProcessPaymentUseCase,
+    HandleWompiWebhookUseCase,
+    CreateDeliveryUseCase,
+    UpdateProductStockUseCase,
+    // Wompi Adapter
+    WompiAdapter,
 
     // Repository Providers
     {
