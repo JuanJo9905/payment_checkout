@@ -46,7 +46,7 @@ export class CreateTransactionUseCase {
       .bind(this.calculateAmounts.bind(this))
       .bind(this.createTransaction.bind(this))
       .bind(this.saveTransaction.bind(this))
-      .map(this.buildResponse.bind(this));
+      .map(this.buildResponse.bind(this)) as Railway<CreateTransactionResponse>;
     
     return railway.execute();
   }

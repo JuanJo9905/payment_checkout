@@ -18,6 +18,7 @@ import { TransactionRepository } from './domain/repositories/transaction.reposit
 import { DeliveryRepository } from './domain/repositories/delivery.repository';
 import { GetProductsUseCase } from './application/use-cases/get-products.use-case';
 import { CreateTransactionUseCase } from './application/use-cases/create-transaction.use-case';
+import { ProductController } from './interfaces/http/controllers/product.controller';
 
 @Module({
   imports: [
@@ -38,7 +39,9 @@ import { CreateTransactionUseCase } from './application/use-cases/create-transac
       DeliveryEntity,
     ]),
   ],
-  controllers: [],
+  controllers: [
+    ProductController,
+  ],
   providers: [
     // Repository implementations
     {

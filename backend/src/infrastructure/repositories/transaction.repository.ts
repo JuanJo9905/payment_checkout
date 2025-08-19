@@ -70,8 +70,8 @@ export class TypeOrmTransactionRepository implements TransactionRepository {
       deliveryFee: Money.create(Number(entity.deliveryFee), 'COP'),
       totalAmount: Money.create(Number(entity.totalAmount), 'COP'),
       status: TransactionStatus.create(entity.status as any),
-      wompiTransactionId: entity.wompiTransactionId,
-      paymentData: entity.paymentData ? JSON.parse(entity.paymentData) : null,
+      wompiTransactionId: entity.wompiTransactionId || undefined,
+      paymentData: entity.paymentData ? JSON.parse(entity.paymentData) : undefined,
     });
   }
 

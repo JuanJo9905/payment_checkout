@@ -29,10 +29,10 @@ export class DeliveryEntity {
   status: DeliveryStatus;
 
   @Column({ type: 'varchar', length: 100, nullable: true })
-  trackingNumber: string;
+  trackingNumber: string | null;
 
   @Column({ type: 'timestamp', nullable: true })
-  estimatedDeliveryDate: Date;
+  estimatedDeliveryDate: Date | null;
 
   @CreateDateColumn()
   createdAt: Date;

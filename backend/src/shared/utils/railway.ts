@@ -29,7 +29,6 @@ export class Railway<T> {
     );
   }
 
-  // Agregar método execute que faltaba
   async execute(): Promise<Result<T>> {
     return this.result;
   }

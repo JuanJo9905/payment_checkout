@@ -67,8 +67,8 @@ export class TypeOrmDeliveryRepository implements DeliveryRepository {
       customerId: entity.customerId,
       addressId: entity.addressId,
       status: entity.status as any,
-      trackingNumber: entity.trackingNumber,
-      estimatedDeliveryDate: entity.estimatedDeliveryDate,
+      trackingNumber: entity.trackingNumber || undefined,
+      estimatedDeliveryDate: entity.estimatedDeliveryDate || undefined,
     });
   }
 

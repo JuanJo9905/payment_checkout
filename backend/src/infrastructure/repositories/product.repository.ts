@@ -65,7 +65,7 @@ export class TypeOrmProductRepository implements ProductRepository {
       description: entity.description,
       price: Number(entity.price),
       stock: entity.stock,
-      imageUrl: entity.imageUrl,
+      imageUrl: entity.imageUrl || undefined,
     });
   }
 

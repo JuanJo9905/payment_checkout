@@ -17,7 +17,7 @@ export class CustomerEntity {
   lastName: string;
 
   @Column({ type: 'varchar', length: 20, nullable: true })
-  phone: string;
+  phone: string | null;
 
   @CreateDateColumn()
   createdAt: Date;

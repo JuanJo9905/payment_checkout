@@ -90,7 +90,7 @@ export class TypeOrmCustomerRepository implements CustomerRepository {
         state: addressEntity.state,
         zipCode: addressEntity.zipCode,
         country: addressEntity.country,
-        phone: addressEntity.phone,
+        phone: addressEntity.phone || undefined,
       })
     ) || [];
 
@@ -99,7 +99,7 @@ export class TypeOrmCustomerRepository implements CustomerRepository {
       email: Email.create(entity.email),
       firstName: entity.firstName,
       lastName: entity.lastName,
-      phone: entity.phone,
+      phone: entity.phone || undefined,
       addresses,
     });
   }
@@ -110,7 +110,7 @@ export class TypeOrmCustomerRepository implements CustomerRepository {
     entity.email = customer.email.value;
     entity.firstName = customer.firstName;
     entity.lastName = customer.lastName;
-    entity.phone = customer.phone;
+    entity.phone = customer.phone || null;
     return entity;
   }
 }

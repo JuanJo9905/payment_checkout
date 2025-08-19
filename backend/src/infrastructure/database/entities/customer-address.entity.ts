@@ -25,7 +25,7 @@ export class CustomerAddressEntity {
   country: string;
 
   @Column({ type: 'varchar', length: 20, nullable: true })
-  phone: string;
+  phone: string | null;
 
   @ManyToOne(() => CustomerEntity, customer => customer.addresses, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'customerId' })

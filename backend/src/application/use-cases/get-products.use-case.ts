@@ -19,7 +19,7 @@ export class GetProductsUseCase {
   async execute(): Promise<Result<GetProductsResponse[]>> {
     const railway = Railway.of({})
       .bind(this.getProducts.bind(this))
-      .map(this.mapToResponse.bind(this));
+      .map(this.mapToResponse.bind(this)) as Railway<GetProductsResponse[]>;
     
     return railway.execute();
   }

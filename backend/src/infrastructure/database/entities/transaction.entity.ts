@@ -41,10 +41,10 @@ export class TransactionEntity {
   status: TransactionStatus;
 
   @Column({ type: 'varchar', length: 255, nullable: true })
-  wompiTransactionId: string;
+  wompiTransactionId: string | null;
 
   @Column({ type: 'text', nullable: true })
-  paymentData: string;
+  paymentData: string | null;
 
   @CreateDateColumn()
   createdAt: Date;

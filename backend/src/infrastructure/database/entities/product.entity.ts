@@ -18,7 +18,7 @@ export class ProductEntity {
   stock: number;
 
   @Column({ type: 'varchar', length: 500, nullable: true })
-  imageUrl: string;
+  imageUrl: string | null;
 
   @CreateDateColumn()
   createdAt: Date;
