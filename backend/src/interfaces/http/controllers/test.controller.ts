@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 
-@Controller('test')  // Cambiar de 'api/test' a solo 'test'
+@Controller('test')
 export class TestController {
   @Get()
   test() {

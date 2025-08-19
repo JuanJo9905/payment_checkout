@@ -25,6 +25,10 @@ export class Result<T> {
     return this._value!;
   }
 
+  public get value(): T {
+    return this.getValue();
+  }
+  
   public get error(): string {
     if (this.isSuccess) {
       throw new Error('Cannot get error from successful result');

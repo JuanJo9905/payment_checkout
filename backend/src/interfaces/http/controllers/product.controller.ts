@@ -3,7 +3,7 @@ import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { GetProductsUseCase } from '../../../application/use-cases/get-products.use-case';
 
 @ApiTags('Products')
-@Controller('products')  // Cambiar de 'api/products' a solo 'products'
+@Controller('products')
 export class ProductController {
   constructor(
     private readonly getProductsUseCase: GetProductsUseCase,

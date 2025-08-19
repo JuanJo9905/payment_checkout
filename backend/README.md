@@ -2,7 +2,7 @@
 
 Backend API para procesamiento de pagos con integraci√≥n a Wompi, construido con Arquitectura Hexagonal y Railway Oriented Programming.
 
-## Ì∫Ä Inicio R√°pido
+## Inicio R√°pido
 
 ```bash
 # Instalar dependencias
@@ -24,13 +24,13 @@ npm run seed:run
 npm run start:dev
 ```
 
-## Ì≥ö Documentaci√≥n
+## Documentaci√≥n
 
 - API Documentation: http://localhost:3000/api/docs
 - Database Schema: Ver diagramas en /docs
 - Architecture: Hexagonal + Railway Oriented Programming
 
-## Ì∑™ Testing
+## Testing
 
 ```bash
 # Tests unitarios
@@ -43,7 +43,7 @@ npm run test:cov
 npm run test:e2e
 ```
 
-## Ì∞≥ Docker
+## Docker
 
 ```bash
 # Desarrollo
@@ -53,7 +53,7 @@ npm run docker:dev
 npm run docker:up
 ```
 
-## Ìª†Ô∏è Stack Tecnol√≥gico
+## Stack Tecnol√≥gico
 
 - NestJS 10.0.0
 - TypeScript 5.3.0
